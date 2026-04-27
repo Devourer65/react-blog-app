@@ -8,7 +8,7 @@ export default function ContactPage() {
         <input placeholder="Email" type="email" />
         <textarea placeholder="Message" />
 
-        <button type="submit">Send</button>
+        <button type="submit" className="theme-toggle-btn">Send</button>
       </form>
     </div>
   );

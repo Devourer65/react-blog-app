@@ -1,41 +1,39 @@
 import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 import CommentBox from "../blog/CommentBox";
 import CommentList from "../blog/CommentList";
 
 export default function IndividualPostPage() {
   const { id } = useParams();
 
+  const { user } = useContext(AuthContext);
+
   const [post, setPost] = useState(null);
-  const [user, setUser] = useState(null);
+  const [apiUser, setApiUser] = useState(null);
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch Post + User + Comments
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Fetch post
         const postRes = await fetch(
           `https://jsonplaceholder.typicode.com/posts/${id}`
         );
         const postData = await postRes.json();
         setPost(postData);
 
-        // Fetch user
         const userRes = await fetch(
           `https://jsonplaceholder.typicode.com/users/${postData.userId}`
         );
         const userData = await userRes.json();
-        setUser(userData);
+        setApiUser(userData);
 
-        // Fetch comments
         const commentsRes = await fetch(
           `https://jsonplaceholder.typicode.com/posts/${id}/comments`
         );
         const commentsData = await commentsRes.json();
 
-        // normalize comment format
         const formatted = commentsData.map((c) => ({
           id: c.id,
           name: c.name,
@@ -53,7 +51,6 @@ export default function IndividualPostPage() {
     fetchData();
   }, [id]);
 
-  // Add Comment (POST)
   const addComment = async (comment) => {
     try {
       const res = await fetch(
@@ -92,14 +89,20 @@ export default function IndividualPostPage() {
       <h2>{post.title}</h2>
       <p>{post.body}</p>
 
-      {user && (
+      {apiUser && (
         <div className="meta">
-          <div><strong>Author:</strong> {user.name}</div>
-          <div><strong>Email:</strong> {user.email}</div>
+          <div><strong>Author:</strong> {apiUser.name}</div>
+          <div><strong>Email:</strong> {apiUser.email}</div>
         </div>
       )}
 
-      <CommentBox onAddComment={addComment} />
+      {user ? (
+        <CommentBox onAddComment={addComment} />
+      ) : (
+        <p style={{ marginTop: "20px", color: "gray" }}>
+          Please login to leave a comment.
+        </p>
+      )}
 
       {comments.length === 0 ? (
         <p>No comments yet. Be the first to comment!</p>

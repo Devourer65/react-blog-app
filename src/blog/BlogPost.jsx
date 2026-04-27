@@ -11,6 +11,5 @@ export default function BlogPost({ post }) {
         <div><strong>Date:</strong> {post.date}</div>
       </div>
     </div>
-    
   );
 }

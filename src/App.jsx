@@ -7,6 +7,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import BlogPostsPage from "./pages/BlogPostsPage";
 import IndividualPostPage from "./pages/IndividualPostPage";
 import ContactPage from "./pages/ContactPage";
+import LoginPage from "./pages/LoginPage";
+import HomeLanding from "./pages/HomeLanding";
 
 export default function App() {
   return (
@@ -17,8 +19,12 @@ export default function App() {
 
         <main className="flex-grow">
           <Routes>
-            <Route path="/" element={<BlogPostsPage />} />
+            <Route path="/" element={<HomeLanding />} />
+            <Route path="/login" element={<LoginPage />} />
+
+            <Route path="/posts" element={<BlogPostsPage />} />
             <Route path="/post/:id" element={<IndividualPostPage />} />
+
             <Route path="/contact" element={<ContactPage />} />
           </Routes>
         </main>

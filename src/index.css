@@ -18,7 +18,7 @@ body {
 }
 
 .header {
-  background: linear-gradient(to right, #2563eb, #6d28d9);
+  background: linear-gradient(to left, #0d9b8a, #0d659b);
   color: white;
   padding: 20px 40px;
 }
@@ -29,7 +29,7 @@ body {
 }
 
 .navbar {
-  background: linear-gradient(to right, #2563eb, #6d28d9);
+  background: linear-gradient(to left, #0d9b8a, #0d659b);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -96,7 +96,7 @@ textarea:focus {
 
 button {
   margin-top: 15px;
-  background: #facc15;
+  background: linear-gradient(to right, #facc15, #e26313);
   color: white;
   border: none;
   padding: 10px 20px;
@@ -105,8 +105,22 @@ button {
   font-weight: 500;
 }
 
-button:hover {
-  background: #eab308;
+.theme-toggle-btn {
+  background: linear-gradient(to right, #facc15, #e26313);
+  color: white;
+}
+
+.theme-toggle-btn:hover {
+  background: linear-gradient(to right, #faf215, #e27413);
+}
+
+body.dark .theme-toggle-btn {
+  background: linear-gradient(to right, #6313e2, #374151);
+  color: white;
+}
+
+body.dark .theme-toggle-btn:hover {
+  background: linear-gradient(to right, #8613e2, #414d60);
 }
 
 .comment-list {
@@ -122,7 +136,7 @@ button:hover {
 }
 
 .footer {
-  background: #111827;
+  background: #202e4b;
   color: #ccc;
   text-align: center;
   padding: 15px;
@@ -163,4 +177,17 @@ main {
   to {
     transform: rotate(360deg);
   }
+}
+
+input {
+  width: 95%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+input:focus {
+  outline: none;
+  border-color: #6d28d9;
 }
